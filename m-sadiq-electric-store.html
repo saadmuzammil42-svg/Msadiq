@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>M Sadiq Electric Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --volt: #FFD700;
+      --volt-dim: #b89a00;
+      --deep: #0a0a12;
+      --dark: #10101e;
+      --card: #14142a;
+      --border: #2a2a4a;
+      --white: #f0f0ff;
+      --muted: #7070a0;
+      --red: #ff3c3c;
+      --blue: #3c8fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,10,18,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: 2px;
+      color: var(--volt);
+      text-shadow: 0 0 18px rgba(255,215,0,0.5);
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--volt); }
+    .nav-cta {
+      background: var(--volt); color: #000;
+      border: none; padding: 8px 22px;
+      border-radius: 4px; cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 1px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover {
+      box-shadow: 0 0 22px rgba(255,215,0,0.6);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 0 8%;
+      position: relative; overflow: hidden;
+    }
+
+    /* animated grid background */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,215,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,215,0,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 8s linear infinite;
+    }
+    @keyframes gridMove {
+      0%   { background-position: 0 0; }
+      100% { background-position: 50px 50px; }
+    }
+
+    /* electric bolt SVG bg */
+    .hero-bolt {
+      position: absolute; right: 5%; top: 50%;
+      transform: translateY(-50%);
+      width: 420px; opacity: 0.07;
+      filter: drop-shadow(0 0 60px var(--volt));
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.07; }
+      50%       { opacity: 0.12; }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      letter-spacing: 4px; color: var(--volt);
+      text-transform: uppercase; margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 40px; height: 2px; background: var(--volt);
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: 3px;
+      color: var(--white);
+      position: relative; z-index: 1;
+    }
+    .hero h1 .volt-word {
+      color: var(--volt);
+      text-shadow: 0 0 40px rgba(255,215,0,0.5);
+    }
+
+    .hero-sub {
+      max-width: 480px;
+      font-size: 1rem; line-height: 1.7; color: var(--muted);
+      margin-top: 1.5rem; position: relative; z-index: 1;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 1rem; margin-top: 2.5rem;
+      position: relative; z-index: 1;
+    }
+    .btn-primary {
+      background: var(--volt); color: #000;
+      border: none; padding: 14px 36px;
+      border-radius: 4px; cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 35px rgba(255,215,0,0.65);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 14px 36px; border-radius: 4px; cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 600; letter-spacing: 1px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--volt); color: var(--volt); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      position: relative; z-index: 1;
+    }
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; line-height: 1;
+      color: var(--volt);
+    }
+    .stat-label {
+      font-size: 0.75rem; letter-spacing: 2px;
+      color: var(--muted); text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px; color: var(--muted); font-size: 0.7rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--volt), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── MARQUEE STRIP ── */
+    .marquee-strip {
+      background: var(--volt);
+      padding: 10px 0; overflow: hidden;
+      border-top: 2px solid #b89a00;
+      border-bottom: 2px solid #b89a00;
+    }
+    .marquee-inner {
+      display: flex; gap: 3rem;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-inner span {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 0.9rem;
+      color: #000; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .marquee-inner span.dot { color: #5a4800; }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── CATEGORIES ── */
+    section { padding: 6rem 8%; }
+
+    .section-eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 4px; color: var(--volt);
+      text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 2px; color: var(--white);
+      margin-bottom: 3rem;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 2rem 1rem;
+      text-align: center; cursor: pointer;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255,215,0,0.08), transparent 70%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-card:hover {
+      border-color: var(--volt);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(255,215,0,0.12);
+    }
+    .cat-icon { font-size: 2.4rem; margin-bottom: 0.8rem; }
+    .cat-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600; font-size: 0.95rem;
+      color: var(--white); letter-spacing: 0.5px;
+    }
+    .cat-count { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── PRODUCTS ── */
+    .products-section { background: var(--dark); }
+
+    .products-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 2.5rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .view-all {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      color: var(--volt); letter-spacing: 1px;
+      text-decoration: none; text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+      transition: gap 0.2s;
+    }
+    .view-all:hover { gap: 12px; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.4rem;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--volt);
+      border-color: var(--volt);
+    }
+    .product-img {
+      width: 100%; height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #16162e, #0e0e20);
+      position: relative; overflow: hidden;
+    }
+    .product-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle, rgba(255,215,0,0.06) 0%, transparent 70%);
+    }
+    .badge {
+      position: absolute; top: 12px; left: 12px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 1px; padding: 3px 10px;
+      border-radius: 3px; text-transform: uppercase;
+    }
+    .badge-new { background: var(--blue); color: #fff; }
+    .badge-hot { background: var(--red); color: #fff; }
+    .badge-sale { background: var(--volt); color: #000; }
+
+    .product-info { padding: 1.2rem; }
+    .product-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .product-spec { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .product-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .product-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; color: var(--volt);
+      letter-spacing: 1px;
+    }
+    .product-price .currency { font-size: 0.9rem; }
+    .add-btn {
+      background: transparent;
+      border: 1px solid var(--volt); color: var(--volt);
+      width: 36px; height: 36px; border-radius: 6px;
+      font-size: 1.3rem; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .add-btn:hover { background: var(--volt); color: #000; }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .why-card {
+      border-left: 3px solid var(--volt);
+      padding: 1.5rem;
+      background: var(--card);
+      border-radius: 0 8px 8px 0;
+      transition: transform 0.2s;
+    }
+    .why-card:hover { transform: translateX(6px); }
+    .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .why-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .why-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── BRANDS STRIP ── */
+    .brands-section {
+      padding: 3rem 8%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .brands-label {
+      text-align: center; color: var(--muted);
+      font-size: 0.75rem; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .brands-row {
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 2.5rem; align-items: center;
+    }
+    .brand-pill {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; letter-spacing: 2px;
+      color: var(--border);
+      transition: color 0.2s;
+      cursor: default;
+    }
+    .brand-pill:hover { color: var(--volt); }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--dark);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 2px;
+      color: var(--volt); margin-bottom: 1.5rem;
+    }
+    .contact-item {
+      display: flex; gap: 1rem; margin-bottom: 1.5rem;
+      align-items: flex-start;
+    }
+    .contact-icon { font-size: 1.4rem; margin-top: 2px; }
+    .contact-text strong {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 2px; color: var(--muted);
+      text-transform: uppercase; margin-bottom: 2px;
+    }
+    .contact-text span { color: var(--white); font-size: 0.95rem; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: flex; gap: 1rem; }
+    .form-field {
+      flex: 1; background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px; padding: 12px 16px;
+      color: var(--white); font-family: 'Inter', sans-serif;
+      font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-field:focus { border-color: var(--volt); }
+    .form-field::placeholder { color: var(--muted); }
+    textarea.form-field { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--volt); color: #000;
+      border: none; padding: 14px;
+      border-radius: 6px; cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .form-submit:hover {
+      box-shadow: 0 0 30px rgba(255,215,0,0.5);
+      transform: translateY(-1px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 8% 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 3px; color: var(--volt);
+      text-shadow: 0 0 20px rgba(255,215,0,0.4);
+    }
+    .footer-brand p {
+      color: var(--muted); font-size: 0.85rem;
+      line-height: 1.6; margin-top: 0.8rem; max-width: 260px;
+    }
+    .footer-col h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 3px; color: var(--volt);
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.6rem; }
+    .footer-col a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+    .footer-badge {
+      display: flex; gap: 1rem;
+    }
+    .f-badge {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 1px; padding: 4px 12px;
+      border: 1px solid var(--border); border-radius: 20px;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    /* voltage animation on hero */
+    @keyframes flicker {
+      0%, 95%, 100% { opacity: 1; }
+      96% { opacity: 0.7; }
+      98% { opacity: 1; }
+      99% { opacity: 0.6; }
+    }
+    .volt-word { animation: flicker 6s ease-in-out infinite; }
+
+    /* ── REVIEWS ── */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.8rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .review-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--volt);
+    }
+    .review-stars {
+      color: var(--volt); font-size: 1.1rem;
+      letter-spacing: 2px; margin-bottom: 1rem;
+    }
+    .review-text {
+      font-size: 0.88rem; line-height: 1.7;
+      color: #b0b0d0; margin-bottom: 1.4rem;
+      font-style: italic;
+    }
+    .review-author {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--volt); color: #000;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .review-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 0.95rem; color: var(--white);
+    }
+    .review-loc { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── WHATSAPP ── */
+    .whatsapp-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      text-decoration: none;
+      animation: waPulse 2.5s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.12); }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50%       { box-shadow: 0 4px 36px rgba(37,211,102,0.85); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 5%; }
+      .nav-links { display: none; }
+      section { padding: 4rem 5%; }
+      .hero { padding: 0 5%; padding-top: 80px; }
+      .hero-bolt { width: 200px; opacity: 0.05; }
+      .hero-stats { gap: 2rem; flex-wrap: wrap; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { flex-direction: column; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">M <span>SADIQ</span> ⚡</div>
+  <ul class="nav-links">
+    <li><a href="#categories">Products</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Order Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Tangi Charsadda Ka Bharosemand Electric Store</div>
+  <h1>
+    M SADIQ<br>
+    <span class="volt-word">ELECTRIC</span><br>
+    STORE
+  </h1>
+  <p class="hero-sub">
+    Premium quality electrical products — wiring, switches, fans, lights, panels, and more. Tangi Charsadda aur poore KPK mein trusted electric store since 1995.
+  </p>
+  <div class="hero-buttons">
+    <button class="btn-primary">Shop Now</button>
+    <button class="btn-outline">View Catalogue</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5K+</span>
+      <span class="stat-label">Products</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">20K+</span>
+      <span class="stat-label">Happy Customers</span>
+    </div>
+  </div>
+
+  <!-- Giant bolt SVG bg -->
+  <svg class="hero-bolt" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="120,0 40,220 100,220 80,400 160,160 100,160" fill="#FFD700"/>
+  </svg>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>⚡ Free Delivery on Orders Above Rs 2000</span>
+    <span class="dot">◆</span>
+    <span>🔧 Professional Installation Available</span>
+    <span class="dot">◆</span>
+    <span>✅ Genuine Branded Products</span>
+    <span class="dot">◆</span>
+    <span>📞 24/7 Customer Support</span>
+    <span class="dot">◆</span>
+    <span>⚡ Free Delivery on Orders Above Rs 2000</span>
+    <span class="dot">◆</span>
+    <span>🔧 Professional Installation Available</span>
+    <span class="dot">◆</span>
+    <span>✅ Genuine Branded Products</span>
+    <span class="dot">◆</span>
+    <span>📞 24/7 Customer Support</span>
+    <span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-eyebrow">Browse By Category</div>
+  <div class="section-title">WHAT WE SELL</div>
+  <div class="categories-grid">
+    <div class="cat-card">
+      <div class="cat-icon">💡</div>
+      <div class="cat-name">LED Lights</div>
+      <div class="cat-count">200+ items</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🔌</div>
+      <div class="cat-name">Switches & Sockets</div>
+      <div class="cat-count">150+ items</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🌀</div>
+      <div class="cat-name">Ceiling Fans</div>
+      <div class="cat-count">80+ items</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🔋</div>
+      <div class="cat-name">UPS & Batteries</div>
+      <div class="cat-count">60+ items</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🪛</div>
+      <div class="cat-name">Wires & Cables</div>
+      <div class="cat-count">120+ items</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">⚙️</div>
+      <div class="cat-name">MCBs & Panels</div>
+      <div class="cat-count">90+ items</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">📺</div>
+      <div class="cat-name">Stabilizers</div>
+      <div class="cat-count">40+ items</div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-icon">🔦</div>
+      <div class="cat-name">Emergency Lights</div>
+      <div class="cat-count">55+ items</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="featured" class="products-section">
+  <div class="products-header">
+    <div>
+      <div class="section-eyebrow">Top Picks</div>
+      <div class="section-title" style="margin-bottom:0">FEATURED PRODUCTS</div>
+    </div>
+    <a href="#" class="view-all">View All &rarr;</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img">
+        💡
+        <span class="badge badge-hot">Hot</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Philips LED Bulb 18W</div>
+        <div class="product-spec">Cool White · E27 Base · 1800 Lumen</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">Rs </span>450</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🌀
+        <span class="badge badge-new">New</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">GFC Ceiling Fan 56"</div>
+        <div class="product-spec">Energy Saver · 3 Speed · Remote</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">Rs </span>8,500</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🔌
+        <span class="badge badge-sale">Sale</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Crabtree Switch Panel 6-Way</div>
+        <div class="product-spec">16A · Surge Protection · Premium</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">Rs </span>3,200</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🔋
+        <span class="badge badge-hot">Hot</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">AGS UPS 1200VA</div>
+        <div class="product-spec">Pure Sine Wave · LCD Display · AVR</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">Rs </span>18,000</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">🪛</div>
+      <div class="product-info">
+        <div class="product-name">Pak Cables 7/29 Wire</div>
+        <div class="product-spec">Copper Core · 100m Roll · 1.5mm²</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">Rs </span>5,800</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        ⚙️
+        <span class="badge badge-new">New</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Schneider MCB 32A</div>
+        <div class="product-spec">Type B · Single Pole · DIN Rail</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">Rs </span>1,200</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">🔦</div>
+      <div class="product-info">
+        <div class="product-name">Emergency LED Light</div>
+        <div class="product-spec">8 Hours Backup · Auto On · 12W</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">Rs </span>1,800</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        📺
+        <span class="badge badge-sale">Sale</span>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Microtek Stabilizer 5KVA</div>
+        <div class="product-spec">Digital Display · Auto Cut · AC/DC</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">Rs </span>12,500</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-eyebrow">Our Promise</div>
+  <div class="section-title">WHY CHOOSE US</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <div class="why-title">100% Genuine Products</div>
+      <div class="why-text">We only stock original branded items from verified distributors. No copies, no compromises.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <div class="why-title">Fast Delivery</div>
+      <div class="why-text">Same-day delivery in city, next-day across Pakistan. Free delivery on orders above Rs 2000.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Best Market Price</div>
+      <div class="why-text">30+ years of supplier relationships means we pass the savings directly to you.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔧</div>
+      <div class="why-title">Expert Advice</div>
+      <div class="why-text">Our trained staff helps you pick the right product for your home or commercial project.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-section">
+  <div class="brands-label">Trusted Brands We Carry</div>
+  <div class="brands-row">
+    <span class="brand-pill">Philips</span>
+    <span class="brand-pill">Schneider</span>
+    <span class="brand-pill">Havells</span>
+    <span class="brand-pill">GFC</span>
+    <span class="brand-pill">AGS</span>
+    <span class="brand-pill">Crabtree</span>
+    <span class="brand-pill">Pak Cables</span>
+    <span class="brand-pill">Siemens</span>
+    <span class="brand-pill">Microtek</span>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-eyebrow">Get In Touch</div>
+  <div class="section-title">CONTACT US</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Visit Our Store</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <strong>Address</strong>
+          <span>Main Bazar, Tangi, Charsadda, KPK, Pakistan</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <strong>Phone</strong>
+          <span>0333-9876543 &nbsp;|&nbsp; 0938-123456</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-text">
+          <strong>Opening Hours</strong>
+          <span>Mon – Sat: 9:00 AM – 9:00 PM</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-text">
+          <strong>Email</strong>
+          <span>msadiqelectricstore@gmail.com</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="contact-form">
+        <div class="form-row">
+          <input class="form-field" type="text" placeholder="Your Name" />
+          <input class="form-field" type="tel" placeholder="Phone Number" />
+        </div>
+        <input class="form-field" type="text" placeholder="Product / Subject" />
+        <textarea class="form-field" placeholder="Tell us what you need…"></textarea>
+        <button class="form-submit">⚡ Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background: var(--deep);">
+  <div class="section-eyebrow">Customer Reviews</div>
+  <div class="section-title">HAMARE CUSTOMERS KYA KEHTE HAIN</div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"M Sadiq Store se fan liya, bilkul original aur price bhi market se kam. Bohot acha service hai, recommend karta hoon sabko!"</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Ahmad Khan</div>
+          <div class="review-loc">Tangi, Charsadda</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Wire aur switches sab genuine milte hain yahan. 10 saal se yahi se kharid raha hoon, kabhi koi problem nahi aayi."</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Saeed Ullah</div>
+          <div class="review-loc">Charsadda City</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Mera ghar ka poora electric kaam M Sadiq Store se kiya. Delivery bhi fast thi aur staff ne sahi advice di. Shukriya!"</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-name">Rizwan Gul</div>
+          <div class="review-loc">Nowshera Road</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"UPS liya tha, seedha warranty ke saath. Bohot zyada trust hai is dukan par. Poore Tangi mein sabse acha electric store!"</p>
+      <div class="review-author">
+        <div class="review-avatar">Z</div>
+        <div>
+          <div class="review-name">Zahid Hussain</div>
+          <div class="review-loc">Tangi Bazar</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/923339876543" target="_blank" class="whatsapp-float" title="WhatsApp par message karein">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">M SADIQ ⚡</div>
+      <p>Tangi Charsadda ka sabse bharosemand electric store. Quality products aur honest service ke saath, 1995 se aaj tak.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">LED Lights</a></li>
+        <li><a href="#">Ceiling Fans</a></li>
+        <li><a href="#">Switches & Sockets</a></li>
+        <li><a href="#">UPS & Batteries</a></li>
+        <li><a href="#">Wires & Cables</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Home Delivery</a></li>
+        <li><a href="#">Installation</a></li>
+        <li><a href="#">Bulk Orders</a></li>
+        <li><a href="#">Warranty Claims</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 M Sadiq Electric Store. All rights reserved.</p>
+    <div class="footer-badge">
+      <span class="f-badge">Since 1995</span>
+      <span class="f-badge">Tangi, Charsadda</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.cat-card, .product-card, .why-card, .review-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Add to cart animation
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓';
+      this.style.background = 'var(--volt)';
+      this.style.color = '#000';
+      setTimeout(() => {
+        this.textContent = '+';
+        this.style.background = 'transparent';
+        this.style.color = 'var(--volt)';
+      }, 1500);
+    });
+  });
+</script>
+
+</body>
+</html>
